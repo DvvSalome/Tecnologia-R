@@ -1,0 +1,182 @@
+{
+  "parlante-usb-para-pc-tipo-malla-3w-0": {
+    "ok": true,
+    "size": [
+      977,
+      977
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "parlante-usb-rgb-pc-k8-6w-0": {
+    "ok": true,
+    "size": [
+      937,
+      937
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "convertidor-vga-a-hdmi-con-audio-0": {
+    "ok": true,
+    "size": [
+      952,
+      952
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "stan-doble-altura-para-laptops-de-hasta-15-6-0": {
+    "ok": true,
+    "size": [
+      1000,
+      1000
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "stand-laptop-18-plus-005-soporte-para-portatil-jaltech-aluminio-y-silicona-0": {
+    "ok": true,
+    "size": [
+      600,
+      600
+    ],
+    "source": [
+      600,
+      600
+    ]
+  },
+  "base-refrigerante-ergo-black-1-cooler-0": {
+    "ok": true,
+    "size": [
+      964,
+      964
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "base-refrigerante-kelx-3-0": {
+    "ok": true,
+    "size": [
+      1200,
+      1200
+    ],
+    "source": [
+      2560,
+      2560
+    ]
+  },
+  "base-refrigerante-x6-f3-plus-0": {
+    "ok": true,
+    "size": [
+      956,
+      956
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "mouse-gamer-razer-cobra-8500-dpi-alambrico-usb-58g-rgb-0": {
+    "ok": true,
+    "size": [
+      1139,
+      1139
+    ],
+    "source": [
+      1200,
+      1200
+    ]
+  },
+  "mouse-razer-deathadder-essential-negro-0": {
+    "ok": true,
+    "size": [
+      1080,
+      1080
+    ],
+    "source": [
+      1080,
+      1080
+    ]
+  },
+  "kit-de-limpieza-3-en-1-0": {
+    "ok": true,
+    "size": [
+      600,
+      600
+    ],
+    "source": [
+      600,
+      600
+    ]
+  },
+  "limpiador-de-espuma-universal-650ml-cepillo-0": {
+    "ok": true,
+    "size": [
+      1200,
+      1200
+    ],
+    "source": [
+      1745,
+      2560
+    ]
+  },
+  "aire-comprimido-giga-630-450ml-0": {
+    "ok": true,
+    "size": [
+      1000,
+      1000
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "diadema-gamer-vsg-enigma-multiplataforma-0": {
+    "ok": true,
+    "size": [
+      987,
+      987
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "memoria-usb-kingston-dtx-64gb-datatraveler-exodia-usb-3-2-0": {
+    "ok": false,
+    "error": "HTTP Error 404: Not Found"
+  },
+  "mini-teclado-plegable-bluetooth-inalambrico-hb-028-0": {
+    "ok": true,
+    "size": [
+      853,
+      853
+    ],
+    "source": [
+      1000,
+      1000
+    ]
+  },
+  "pad-mouse-con-gel-ergonomico-wit-mp-2010g-0": {
+    "ok": true,
+    "size": [
+      924,
+      924
+    ],
+    "source": [
+      905,
+      924
+    ]
+  }
+}
