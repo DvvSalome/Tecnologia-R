@@ -20,14 +20,13 @@ export const PRODUCT_TYPES = [
   { id: 14, label: "Parlante", labelPlural: "Parlantes", slugs: ["parlantes", "parlante", "altavoces"] },
   { id: 15, label: "Base refrigerante", labelPlural: "Bases refrigerantes", slugs: ["bases-refrigerantes", "base-refrigerante", "refrigeracion"] },
   { id: 16, label: "Limpieza", labelPlural: "Limpieza", slugs: ["limpieza", "kit-de-limpieza"] },
-  { id: 17, label: "Almacenamiento", labelPlural: "Almacenamiento", slugs: ["almacenamiento", "memorias", "memorias-usb"] },
 ] as const;
 
 /** Agrupación del menú Productos */
 export const PRODUCT_TYPE_GROUPS = [
   { id: "perifericos", name: "Periféricos", typeIds: [1, 2, 3, 4, 5, 6, 14] },
   { id: "componentes", name: "Componentes", typeIds: [7, 8, 15] },
-  { id: "conectividad", name: "Conectividad y más", typeIds: [10, 11, 12, 13, 16, 17, 9] },
+  { id: "conectividad", name: "Conectividad y más", typeIds: [10, 11, 12, 13, 16, 9] },
 ] as const;
 
 /** Normaliza texto para comparar (quitar acentos, minúsculas) */
