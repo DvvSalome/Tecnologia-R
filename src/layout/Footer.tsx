@@ -22,9 +22,11 @@ const Footer = () => {
             {/* Logo & description */}
             <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center sm:items-start">
               <img
-                src="/images/header/Logo Tecnologia R.png"
+                src="/images/header/logo-tecnologia-r-192.png"
                 alt="Tecnologia R"
-                className="w-40 sm:w-48 mb-4 sm:mb-5"
+                width={192}
+                height={192}
+                className="w-20 sm:w-24 rounded-full mb-4 sm:mb-5"
               />
               <p className="text-sm text-surface-500 dark:text-surface-400 text-center sm:text-left leading-relaxed mb-4 sm:mb-5 max-w-xs">
                 Tu tienda de confianza en tecnologia y gaming. Productos de calidad para gamers y entusiastas en Medellin.

@@ -50,10 +50,12 @@ const Header = () => {
         {/* Logo */}
         <NavLink to="/" className="flex-shrink-0 group min-w-0">
           <img
-            src="/images/header/Logo Tecnologia R.png"
+            src="/images/header/logo-tecnologia-r-192.png"
             alt="Tecnologia R"
-            className={`drop-shadow-custom transition-all duration-500 group-hover:scale-105
-              ${scrolled ? "w-28 sm:w-36 lg:w-40" : "w-32 sm:w-44 lg:w-52"}`}
+            width={192}
+            height={192}
+            className={`rounded-full transition-all duration-500
+              ${scrolled ? "w-10 sm:w-12" : "w-12 sm:w-14 lg:w-16"}`}
           />
         </NavLink>
 
