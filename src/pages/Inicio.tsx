@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Banner from "../layout/inicio/Banner";
+import Banner, { BannerSlide } from "../layout/inicio/Banner";
 import ProductoDesSection from "../layout/inicio/ProductsDesSection";
 import ProductoSection from "../layout/inicio/ProductsSection";
 import VideosSection from "../layout/inicio/VideosSection";
@@ -45,9 +45,25 @@ const TypewriterText = ({ words }: { words: string[] }) => {
 };
 
 const Inicio = () => {
-  const images = [
-    "/images/inicio/dall-e2023-12-1012-26-36-createa1105x428pixelimageofadogeinagamingstore-thedogeshouldwearablackcapwith-r-store-onit-includeasignthatreadsexactlyon7835.png",
-    "/images/inicio/dall-e2023-12-1012-28-00-createa1105x428pixelimagefeaturingadogeinagamingstore-thedogeshouldwearablackcapwith-r-store-onit-includeasignwiththeexact6395.png",
+  const slides: BannerSlide[] = [
+    {
+      src: "/images/inicio/banner-portatiles.jpg",
+      srcSmall: "/images/inicio/banner-portatiles-1024.jpg",
+      alt: "Portátiles y computadores: rendimiento para cada proyecto",
+      to: "/contacto",
+    },
+    {
+      src: "/images/inicio/banner-convertidores.jpg",
+      srcSmall: "/images/inicio/banner-convertidores-1024.jpg",
+      alt: "Conecta tus pantallas: convertidores para cada conexión",
+      to: "/productos/convertidores",
+    },
+    {
+      src: "/images/inicio/banner-repuestos.jpg",
+      srcSmall: "/images/inicio/banner-repuestos-1024.jpg",
+      alt: "Repuestos para portátiles: pantallas, baterías, cargadores y más",
+      to: "/contacto",
+    },
   ];
 
   return (
@@ -93,7 +109,7 @@ const Inicio = () => {
       </section>
 
       <SearchBar />
-      <Banner slides={images} />
+      <Banner slides={slides} />
       <ProductoSection />
       <ProductoDesSection />
       <VideosSection />

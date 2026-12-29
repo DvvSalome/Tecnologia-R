@@ -8,6 +8,7 @@ import { searchProducts } from "../../utils/products";
 import { getProductImageUrl } from "../../utils/imageUrl";
 import { FiSearch } from "react-icons/fi";
 import type { Product } from "../../types/product";
+import { formatPrice } from "../../utils/price";
 
 const SearchBar: React.FC = () => {
   const [query, setQuery] = useState("");
@@ -97,7 +98,7 @@ const SearchBar: React.FC = () => {
                         {p.nombre}
                       </div>
                       <div className="text-[11px] sm:text-xs text-accent-600 dark:text-accent-400 font-medium">
-                        ${p.precio?.toLocaleString()}
+                        {p.precio > 0 ? formatPrice(p.precio) : "Consultar precio"}
                       </div>
                     </div>
                   </li>

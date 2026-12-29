@@ -3,6 +3,7 @@ import InicioProductButton from "../buttons/InicioProductButton";
 import { getProductImageUrl } from "../../utils/imageUrl";
 import { getTipoLabel } from "../../constants/productTypes";
 import { FiShoppingBag } from "react-icons/fi";
+import { formatPrice } from "../../utils/price";
 
 interface Producto {
   id: number;
@@ -113,15 +114,15 @@ const ProductoInicioCard: React.FC<{
           {producto.descuento > 0 && producto.precio > 0 ? (
             <>
               <span className="text-base sm:text-lg font-extrabold text-accent-600 dark:text-accent-400">
-                ${producto.descuento.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+                {formatPrice(producto.descuento)}
               </span>
               <span className="text-xs sm:text-sm line-through text-surface-400 dark:text-surface-500">
-                ${producto.precio.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+                {formatPrice(producto.precio)}
               </span>
             </>
           ) : producto.precio > 0 ? (
             <span className="text-base sm:text-lg font-extrabold text-accent-600 dark:text-accent-400">
-              ${producto.precio.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+              {formatPrice(producto.precio)}
             </span>
           ) : (
             <span className="text-sm sm:text-base font-bold text-primary-600 dark:text-primary-400">

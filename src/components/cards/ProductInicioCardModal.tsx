@@ -4,6 +4,7 @@ import { FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { productWhatsAppUrl, SITE } from "../../constants/site";
+import { formatPrice } from "../../utils/price";
 
 interface Producto {
   id: number;
@@ -122,7 +123,7 @@ const ProductInicioCardModal: React.FC<{
               {producto.nombre}
             </h2>
 
-            <p className="text-surface-600 dark:text-surface-300 text-sm leading-relaxed mb-4 sm:mb-6 flex-1">
+            <p className="text-surface-600 dark:text-surface-300 text-sm leading-relaxed whitespace-pre-line mb-4 sm:mb-6 flex-1">
               {producto.descripcion}
             </p>
 
@@ -131,10 +132,10 @@ const ProductInicioCardModal: React.FC<{
               {producto.descuento > 0 && producto.precio > 0 ? (
                 <div className="flex flex-wrap items-end gap-2 sm:gap-3">
                   <span className="text-2xl sm:text-3xl font-bold text-accent-600 dark:text-accent-400">
-                    ${producto.descuento.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    {formatPrice(producto.descuento)}
                   </span>
                   <span className="text-base sm:text-lg line-through text-surface-400 mb-0.5">
-                    ${producto.precio.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    {formatPrice(producto.precio)}
                   </span>
                   {producto.precio > 0 ? (
                     <span className="bg-red-100 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-xs font-bold px-2.5 py-1 rounded-full">
@@ -144,7 +145,7 @@ const ProductInicioCardModal: React.FC<{
                 </div>
               ) : producto.precio > 0 ? (
                 <span className="text-2xl sm:text-3xl font-bold text-accent-600 dark:text-accent-400">
-                  ${producto.precio.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                  {formatPrice(producto.precio)}
                 </span>
               ) : (
                 <span className="text-xl sm:text-2xl font-bold text-primary-600 dark:text-primary-400">

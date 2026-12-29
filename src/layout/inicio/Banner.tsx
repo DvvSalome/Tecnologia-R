@@ -2,9 +2,20 @@ import { useState, useEffect, useRef } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
+
+export interface BannerSlide {
+  /** Imagen grande (1792×1024) */
+  src: string;
+  /** Versión liviana para pantallas pequeñas (1024 px de ancho) */
+  srcSmall?: string;
+  alt: string;
+  /** Ruta interna a la que lleva el banner */
+  to?: string;
+}
 
 interface SliderProps {
-  slides: string[];
+  slides: BannerSlide[];
 }
 
 const Banner = ({ slides }: SliderProps) => {
@@ -43,15 +54,33 @@ const Banner = ({ slides }: SliderProps) => {
           className="flex transition-transform duration-700 ease-out"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className="min-w-full h-[180px] sm:h-[280px] md:h-[380px] lg:h-[460px] xl:h-[500px] bg-cover bg-center relative"
-              style={{ backgroundImage: `url(${slide})` }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-            </div>
-          ))}
+          {slides.map((slide, index) => {
+            const img = (
+              <img
+                src={slide.src}
+                srcSet={slide.srcSmall ? `${slide.srcSmall} 1024w, ${slide.src} 1792w` : undefined}
+                sizes="(min-width: 1152px) 1152px, 100vw"
+                alt={slide.alt}
+                width={1792}
+                height={1024}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                className="block w-full h-full object-cover select-none"
+              />
+            );
+            return (
+              <div key={slide.src} className="min-w-full aspect-[7/4]" aria-hidden={currentIndex !== index}>
+                {slide.to ? (
+                  <Link to={slide.to} tabIndex={currentIndex === index ? 0 : -1} className="block w-full h-full">
+                    {img}
+                  </Link>
+                ) : (
+                  img
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Nav buttons - always visible on mobile (smaller), hover on desktop */}
