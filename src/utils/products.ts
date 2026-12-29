@@ -35,9 +35,17 @@ async function fetchStorageCatalog(baseUrl: string): Promise<Product[] | null> {
 }
 
 /**
- * Obtiene productos: tabla Supabase → catálogo en Storage → public/data/products.json
+ * Obtiene productos: catálogo del repo (public/data/products.json) → tabla Supabase → catálogo en Storage.
+ * El JSON del repo es la fuente principal; Supabase queda como respaldo (sincronízalo con `npm run catalog:push`).
  */
 export async function fetchProducts(): Promise<Product[]> {
+  try {
+    const local = await fetchLocalProducts();
+    if (local.length > 0) return local;
+  } catch (err) {
+    console.warn("Catálogo local no disponible, probando Supabase:", err);
+  }
+
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   const supabaseConfigured =
@@ -63,7 +71,7 @@ export async function fetchProducts(): Promise<Product[]> {
     if (fromStorage) return fromStorage;
   }
 
-  return fetchLocalProducts();
+  return [];
 }
 
 export function getById(products: Product[], id: number | string): Product | undefined {
