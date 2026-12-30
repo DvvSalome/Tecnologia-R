@@ -4,6 +4,7 @@ import ProductoDesSection from "../layout/inicio/ProductsDesSection";
 import ProductoSection from "../layout/inicio/ProductsSection";
 import VideosSection from "../layout/inicio/VideosSection";
 import SearchBar from "../components/search/SearchBar";
+import InfoTicker from "../layout/inicio/InfoTicker";
 import { FiArrowRight } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 
@@ -110,6 +111,7 @@ const Inicio = () => {
 
       <SearchBar />
       <Banner slides={slides} />
+      <InfoTicker />
       <ProductoSection />
       <ProductoDesSection />
       <VideosSection />

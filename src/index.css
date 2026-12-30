@@ -173,3 +173,46 @@
     "wdth" 100,
     "YTLC" 500;
 }
+
+/* ── Banner del inicio: zoom lento y barra de progreso ── */
+@keyframes bannerKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.banner-kenburns {
+  transform-origin: 70% 50%;
+}
+.banner-kenburns.is-active {
+  animation: bannerKenBurns 7s ease-out forwards;
+}
+@keyframes bannerProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.banner-progress {
+  animation-name: bannerProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* ── Franja de información en movimiento ── */
+@keyframes infoTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.info-ticker-track {
+  animation: infoTicker 28s linear infinite;
+}
+.info-ticker:hover .info-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-kenburns.is-active,
+  .info-ticker-track {
+    animation: none;
+  }
+  .banner-progress {
+    animation-duration: 12s !important;
+  }
+}
