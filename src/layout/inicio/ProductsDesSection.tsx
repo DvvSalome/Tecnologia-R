@@ -77,8 +77,8 @@ const ProductoDesSection = () => {
           )}
         </div>
         <img
-          src="/images/inicio/banner.png"
-          alt="mini banner"
+          src="/images/inicio/banner-destacados.jpg"
+          alt="Destacados de Tecnologia R: audio, periféricos y más, con garantía"
           className="w-full lg:w-8/12 rounded-xl sm:rounded-2xl shadow-card object-cover"
           data-aos="fade-left"
         />
