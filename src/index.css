@@ -10,6 +10,9 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html, body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-surface-50 text-surface-800 dark:bg-surface-950 dark:text-surface-100;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -116,10 +119,11 @@
     animation: shimmer 1.5s infinite;
   }
 
-  /* Floating particles background */
+  /* Floating particles background: ocupa todo el ancho de la pantalla
+     aunque el contenido esté limitado a 1500px */
   .particles-bg {
     position: relative;
-    overflow: hidden;
+    isolation: isolate;
   }
   .particles-bg::before,
   .particles-bg::after {
@@ -128,21 +132,22 @@
     border-radius: 50%;
     opacity: 0.07;
     pointer-events: none;
+    z-index: -1;
   }
   .particles-bg::before {
-    width: 300px;
-    height: 300px;
+    width: clamp(220px, 24vw, 640px);
+    aspect-ratio: 1;
     background: #a93ae6;
-    top: -100px;
-    right: -100px;
+    top: calc(clamp(220px, 24vw, 640px) / -3);
+    right: calc(min(0px, 750px - 50vw) - clamp(220px, 24vw, 640px) / 3);
     animation: float 8s ease-in-out infinite;
   }
   .particles-bg::after {
-    width: 200px;
-    height: 200px;
+    width: clamp(150px, 16vw, 440px);
+    aspect-ratio: 1;
     background: #7d36a1;
-    bottom: -60px;
-    left: -60px;
+    bottom: calc(clamp(150px, 16vw, 440px) / -3.5);
+    left: calc(min(0px, 750px - 50vw) - clamp(150px, 16vw, 440px) / 3.5);
     animation: float 6s ease-in-out 2s infinite;
   }
 }
